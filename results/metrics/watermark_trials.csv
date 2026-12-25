@@ -1,0 +1,71 @@
+label,source,transformation,BER,recovered
+sensitive_document,0000,PNG,0.0,1
+sensitive_document,0000,JPEG 90,0.0,1
+sensitive_document,0000,JPEG 70,0.0,1
+sensitive_document,0000,JPEG 50,0.0,1
+sensitive_document,0000,Resize 75%,0.0,1
+sensitive_document,0000,Center crop 90%,0.359375,0
+sensitive_document,0000,Simulated photo,0.359375,0
+sensitive_document,0025,PNG,0.0,1
+sensitive_document,0025,JPEG 90,0.0,1
+sensitive_document,0025,JPEG 70,0.0,1
+sensitive_document,0025,JPEG 50,0.0,1
+sensitive_document,0025,Resize 75%,0.0,1
+sensitive_document,0025,Center crop 90%,0.359375,0
+sensitive_document,0025,Simulated photo,0.359375,0
+sensitive_document,0027,PNG,0.0,1
+sensitive_document,0027,JPEG 90,0.0,1
+sensitive_document,0027,JPEG 70,0.0,1
+sensitive_document,0027,JPEG 50,0.0,1
+sensitive_document,0027,Resize 75%,0.0,1
+sensitive_document,0027,Center crop 90%,0.359375,0
+sensitive_document,0027,Simulated photo,0.359375,0
+sensitive_document,0029,PNG,0.0,1
+sensitive_document,0029,JPEG 90,0.0,1
+sensitive_document,0029,JPEG 70,0.0,1
+sensitive_document,0029,JPEG 50,0.0,1
+sensitive_document,0029,Resize 75%,0.0,1
+sensitive_document,0029,Center crop 90%,0.359375,0
+sensitive_document,0029,Simulated photo,0.359375,0
+sensitive_document,0053,PNG,0.0,1
+sensitive_document,0053,JPEG 90,0.0,1
+sensitive_document,0053,JPEG 70,0.0,1
+sensitive_document,0053,JPEG 50,0.0,1
+sensitive_document,0053,Resize 75%,0.0,1
+sensitive_document,0053,Center crop 90%,0.359375,0
+sensitive_document,0053,Simulated photo,0.359375,0
+screenshot,0000,PNG,0.0,1
+screenshot,0000,JPEG 90,0.0,1
+screenshot,0000,JPEG 70,0.2109375,0
+screenshot,0000,JPEG 50,0.0,1
+screenshot,0000,Resize 75%,0.2109375,0
+screenshot,0000,Center crop 90%,0.359375,0
+screenshot,0000,Simulated photo,0.359375,0
+screenshot,0025,PNG,0.0,1
+screenshot,0025,JPEG 90,0.0,1
+screenshot,0025,JPEG 70,0.21875,0
+screenshot,0025,JPEG 50,0.0,1
+screenshot,0025,Resize 75%,0.21875,0
+screenshot,0025,Center crop 90%,0.359375,0
+screenshot,0025,Simulated photo,0.359375,0
+screenshot,0027,PNG,0.0,1
+screenshot,0027,JPEG 90,0.0,1
+screenshot,0027,JPEG 70,0.203125,0
+screenshot,0027,JPEG 50,0.0,1
+screenshot,0027,Resize 75%,0.21875,0
+screenshot,0027,Center crop 90%,0.359375,0
+screenshot,0027,Simulated photo,0.359375,0
+screenshot,0029,PNG,0.0,1
+screenshot,0029,JPEG 90,0.0,1
+screenshot,0029,JPEG 70,0.2109375,0
+screenshot,0029,JPEG 50,0.0,1
+screenshot,0029,Resize 75%,0.21875,0
+screenshot,0029,Center crop 90%,0.359375,0
+screenshot,0029,Simulated photo,0.359375,0
+screenshot,0053,PNG,0.0,1
+screenshot,0053,JPEG 90,0.0,1
+screenshot,0053,JPEG 70,0.2109375,0
+screenshot,0053,JPEG 50,0.0,1
+screenshot,0053,Resize 75%,0.21875,0
+screenshot,0053,Center crop 90%,0.359375,0
+screenshot,0053,Simulated photo,0.359375,0
