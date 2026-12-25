@@ -1,0 +1,22 @@
+version: '1.0'
+class_weights:
+  sensitive_document: 20
+  screenshot: 15
+  screen_photo: 25
+  neutral: 0
+entity_weights:
+  CIN: 12
+  EMAIL: 5
+  PHONE: 8
+  IBAN: 18
+  RIB: 18
+  KEYWORD: 8
+moire_weight: 10
+external_weight: 25
+contractor_weight: 10
+low_confidence_threshold: 0.70
+low_confidence_weight: 20
+thresholds:
+  ALERT: 20
+  QUARANTINE: 50
+  BLOCK: 75

@@ -1,0 +1,9 @@
+destination,label,ALLOW,ALERT,QUARANTINE,BLOCK
+external,neutral,0,15,0,0
+external,screen_photo,0,0,0,15
+external,screenshot,0,0,0,15
+external,sensitive_document,0,0,0,15
+internal,neutral,15,0,0,0
+internal,screen_photo,0,0,8,7
+internal,screenshot,0,0,15,0
+internal,sensitive_document,0,0,15,0
