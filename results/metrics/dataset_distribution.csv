@@ -1,0 +1,5 @@
+label,test,train,val
+neutral,15,70,15
+screen_photo,15,70,15
+screenshot,15,70,15
+sensitive_document,15,70,15
