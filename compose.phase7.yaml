@@ -1,0 +1,33 @@
+name: multimedia-dlp
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: dlp
+      POSTGRES_USER: dlp
+      POSTGRES_PASSWORD: ${DLP_DB_PASSWORD:?run scripts/init_phase7.py}
+    ports:
+      - '127.0.0.1:5433:5432'
+    volumes:
+      - dlp_pg:/var/lib/postgresql/data
+    mem_limit: 512m
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U dlp -d dlp']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  minio:
+    image: jcometki/minio@sha256:3f97c5651cb6662b880c787a232b6b34fec8d8922e08d6617b25d241a21164bb
+    command: server /data --console-address ':9001'
+    environment:
+      MINIO_ROOT_USER: ${DLP_MINIO_USER:?run scripts/init_phase7.py}
+      MINIO_ROOT_PASSWORD: ${DLP_MINIO_PASSWORD:?run scripts/init_phase7.py}
+    ports:
+      - '127.0.0.1:9000:9000'
+      - '127.0.0.1:9001:9001'
+    volumes:
+      - dlp_objects:/data
+    mem_limit: 768m
+volumes:
+  dlp_pg:
+  dlp_objects:
