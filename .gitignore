@@ -19,3 +19,11 @@ mlartifacts/
 *.db
 
 results/logs/
+
+# Phase 9 local state
+/.mlflow/
+/.venv-audit/
+/results/security/
+/.env.phase7
+/.env.phase8
+.venv-audit/

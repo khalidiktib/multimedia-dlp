@@ -1,0 +1,13 @@
+{
+  "run_id": "8674c77b5f2e42078252f31a7e992f82",
+  "model_name": "multimedia-dlp-mobilenetv3",
+  "version": "1",
+  "alias": "candidate",
+  "checkpoint_sha256": "9d64537faf5a01ac08802e637cc95d344aecb97b2a9bf1e94dfc1bca799a5b88",
+  "registration_git_commit": "7895255ffbf95fa59c1df3b6215f8e3e693b9e3e",
+  "validation_accuracy": 1.0,
+  "validation_macro_f1": 1.0,
+  "selected_epoch": 1,
+  "screen_detector_sha256": "0f21b47c52289740e920266742bb4fd600830033ad82052d6e16c3e470fb474b",
+  "policy_sha256": "dc9f54ecc3134ea4ba150ae1128f01a8045d9c8e7c3c9b607dc7dacdd717f8d6"
+}

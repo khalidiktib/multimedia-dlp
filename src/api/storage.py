@@ -11,13 +11,14 @@ class Backend:
         self.pg = psycopg2
         self.key = bytes.fromhex(os.environ['DLP_STORAGE_KEY'])
         if len(self.key) != 32: raise ValueError('Storage key must be 256 bits')
-        self.minio = Minio('127.0.0.1:9000', access_key=os.environ['DLP_MINIO_USER'],
+        self.minio = Minio(os.environ.get('DLP_MINIO_ENDPOINT', '127.0.0.1:9000'), access_key=os.environ['DLP_MINIO_USER'],
                            secret_key=os.environ['DLP_MINIO_PASSWORD'], secure=False)
 
     @contextmanager
     def db(self):
         from psycopg2.extras import RealDictCursor
-        conn = self.pg.connect(host='127.0.0.1', port=5433, dbname='dlp', user='dlp',
+        conn = self.pg.connect(host=os.environ.get('DLP_DB_HOST', '127.0.0.1'),
+                               port=int(os.environ.get('DLP_DB_PORT', '5433')), dbname='dlp', user='dlp',
                                password=os.environ['DLP_DB_PASSWORD'], connect_timeout=5)
         try:
             with conn:

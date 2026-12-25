@@ -1,3 +1,4 @@
+import logging
 import json
 import os
 import tempfile
@@ -108,7 +109,11 @@ def create_app(backend=None, pipeline=None, jwt_key=None, watermark_key=None):
         except Exception:
             if bucket:
                 try: app.state.backend.delete(bucket,event_id)
-                except Exception: pass
+                except Exception:
+                    logging.getLogger(__name__).error(
+                        "Storage rollback failed for event %s",
+                        event_id
+                    )
             raise HTTPException(503,'Storage or audit unavailable; export denied')
         print(json.dumps({'event':'dlp_decision','event_id':event_id,'user_id':user['id'],'action':action,**details}), flush=True)
         return {'event_id':event_id,'action':action,'export_available':action in ('ALLOW','ALERT'),**details}
