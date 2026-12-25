@@ -1,0 +1,34 @@
+name: multimedia-dlp-siem
+services:
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.19.26
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: 'true'
+      xpack.security.autoconfiguration.enabled: 'false'
+      xpack.security.http.ssl.enabled: 'false'
+      xpack.security.transport.ssl.enabled: 'false'
+      xpack.ml.enabled: 'false'
+      ELASTIC_PASSWORD: ${DLP_ELASTIC_PASSWORD:?run init_phase8}
+      ES_JAVA_OPTS: '-Xms1g -Xmx1g'
+    ports:
+      - '127.0.0.1:9200:9200'
+    volumes:
+      - dlp_es:/usr/share/elasticsearch/data
+    mem_limit: 2g
+  kibana:
+    image: docker.elastic.co/kibana/kibana:8.19.26
+    environment:
+      ELASTICSEARCH_HOSTS: '["http://elasticsearch:9200"]'
+      ELASTICSEARCH_USERNAME: kibana_system
+      ELASTICSEARCH_PASSWORD: ${DLP_KIBANA_PASSWORD:?run init_phase8}
+      XPACK_SECURITY_ENCRYPTIONKEY: ${DLP_KIBANA_SECURITY_KEY:?run init_phase8}
+      XPACK_ENCRYPTEDSAVEDOBJECTS_ENCRYPTIONKEY: ${DLP_KIBANA_SAVED_KEY:?run init_phase8}
+      XPACK_REPORTING_ENCRYPTIONKEY: ${DLP_KIBANA_REPORT_KEY:?run init_phase8}
+      NODE_OPTIONS: '--max-old-space-size=1024'
+      TELEMETRY_ENABLED: 'false'
+    ports:
+      - '127.0.0.1:5601:5601'
+    mem_limit: 1536m
+volumes:
+  dlp_es:

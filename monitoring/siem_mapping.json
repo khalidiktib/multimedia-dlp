@@ -1,0 +1,18 @@
+{
+  "settings": {"number_of_shards": 1, "number_of_replicas": 0},
+  "mappings": {
+    "dynamic": "strict",
+    "properties": {
+      "@timestamp": {"type": "date"},
+      "event_id": {"type": "keyword"},
+      "action": {"type": "keyword"},
+      "role": {"type": "keyword"},
+      "destination": {"type": "keyword"},
+      "file_type": {"type": "keyword"},
+      "risk_score": {"type": "integer"},
+      "processing_seconds": {"type": "double"},
+      "severity": {"type": "keyword"},
+      "is_alert": {"type": "boolean"}
+    }
+  }
+}
